@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1/B2 HR Executive English Navigator</title>
+    <!-- Tailwind CSS CDN for robust utility scaffolding -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Strict design brief color variable mapping[cite: 1] */
+        :root {
+            --primary-300: #F9C97A;
+            --primary-500: #F4A329;
+            --primary-700: #B45309;
+            --secondary-300: #7EDAD6;
+            --secondary-500: #2BB6B4;
+            --secondary-700: #0F766E;
+            --accent-300: #F49DB8;
+            --accent-500: #E8467B;
+            --accent-700: #A61E4D;
+            --bg: #FFF7F2;
+            --surface: #FFFFFF;
+            --surface-alt: #F5F7FA;
+            --border: #E6E9EF;
+            --text: #1F2937;
+            --text-2: #4B5563;
+            --text-muted: #6B7280;
+            --text-inverse: #FFFFFF;
+            --success: #2F9E44;
+            --warning: #F59F00;
+            --error: #D92D20;
+            --info: #2563EB;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Inter", "Nunito", system-ui, sans-serif;
+            font-size: 16px;
+        }
+
+        .custom-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(17,24,39,0.08);
+            transition: all 180ms ease;
+        }
+        .custom-card:hover {
+            box-shadow: 0 6px 20px rgba(17,24,39,0.12);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-700);
+            color: var(--text-inverse);
+            border-radius: 9999px;
+            transition: all 180ms ease;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            filter: brightness(95%);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-700);
+            border: 2px solid var(--primary-300);
+            border-radius: 9999px;
+            transition: all 180ms ease;
+            font-weight: 600;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(249, 201, 122, 0.24);
+        }
+
+        .tab-btn {
+            color: var(--text-muted);
+            border-bottom: 4px solid transparent;
+            transition: all 180ms ease;
+        }
+        .tab-btn.active {
+            border-bottom-color: var(--secondary-500);
+            color: var(--secondary-700);
+            font-weight: 600;
+        }
+
+        /* 3D Card Flip Animation System Layout Tokens */
+        .flashcard-perspective {
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            inset: 0;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Input layout ring modifications */
+        select:focus, textarea:focus {
+            outline: 2px solid var(--secondary-500);
+            border-color: var(--secondary-500);
+        }
+
+        .no-copy {
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        
+        <!-- HERO BANNER: Fixed Aspect Ratio Layout with Total Graphic Visibility -->
+        <div class="w-full relative rounded-2xl overflow-hidden shadow-sm aspect-[3/1] md:aspect-[4/1] bg-gray-900 flex items-center">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80" 
+                 alt="HR Professional Interview Environment" 
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none select-none">
+            <div class="relative z-10 p-4 md:p-8 lg:p-12 max-w-2xl text-left bg-gradient-to-r from-black/60 to-transparent h-full flex flex-col justify-center">
+                <span class="bg-amber-500/30 text-amber-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-amber-400/20 inline-block w-max mb-2">B1-B2 Speech Accelerator</span>
+                <h1 class="text-xl md:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">HR Executive English Navigator</h1>
+                <p class="text-xs md:text-sm lg:text-base text-gray-200 mt-1 font-medium line-clamp-2 md:line-clamp-none">Bilingual scaffolding loops, functional time-buying filler sets, and comprehensive STAR behavior assessments.</p>
+            </div>
+        </div>
+
+        <!-- APP INTERACTIVE NAVIGATION MENU BAR -->
+        <nav class="flex flex-wrap md:flex-nowrap border-b border-gray-200 bg-white rounded-t-xl overflow-hidden shadow-sm">
+            <button onclick="switchTab('scaffolding')" id="tab-scaffolding" class="tab-btn active px-4 py-3 text-xs md:text-sm font-medium w-1/2 md:w-auto flex-grow text-center">Speech Matrix</button>
+            <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-4 py-3 text-xs md:text-sm font-medium w-1/2 md:w-auto flex-grow text-center">Flashcards (30)</button>
+            <button onclick="switchTab('context')" id="tab-context" class="tab-btn px-4 py-3 text-xs md:text-sm font-medium w-1/2 md:w-auto flex-grow text-center">Context Tasks (30)</button>
+            <button onclick="switchTab('simulator')" id="tab-simulator" class="tab-btn px-4 py-3 text-xs md:text-sm font-medium w-1/2 md:w-auto flex-grow text-center">STAR Simulator (20)</button>
+        </nav>
+
+        <!-- ================= CONTENT TAB 1: SPEECH ACCELERATOR & HESITATION PACK ================= -->
+        <section id="content-scaffolding" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Hesitation Device Matrix Block -->
+                <div class="custom-card p-6">
+                    <h2 class="text-lg font-bold text-gray-900 mb-1">B1/B2 Hesitation Devices & Time-Buyers</h2>
+                    <p class="text-sm text-gray-600 mb-4">Click any structural filler to load it directly inside your speech composer panel below when you need to bypass cognitive strain during oral mock tests.</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-2">Gaining Structural Thinking Time</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('To give you a completely transparent overview of that scenario...')" class="btn-secondary text-xs px-3 py-1.5">To give you a transparent overview...</button>
+                                <button onclick="injectPhrase('If we look at that specific case from an operational standpoint...')" class="btn-secondary text-xs px-3 py-1.5">From an operational standpoint...</button>
+                                <button onclick="injectPhrase('That is a highly relevant question, let me structure that slightly...')" class="btn-secondary text-xs px-3 py-1.5">Let me structure that slightly...</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 block mb-2">Paraphrasing & Soft Corrections</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('Which is to say, from a high-compliance perspective...')" class="btn-secondary text-xs px-3 py-1.5">Which is to say, from a compliance perspective...</button>
+                                <button onclick="injectPhrase('Let me rephrase that to reflect the local legal framework...')" class="btn-secondary text-xs px-3 py-1.5">Let me rephrase that to reflect...</button>
+                                <button onclick="injectPhrase('What I am basically getting at is that...')" class="btn-secondary text-xs px-3 py-1.5">What I am basically getting at is...</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core STAR Connectors Block -->
+                <div class="custom-card p-6">
+                    <h2 class="text-lg font-bold text-gray-900 mb-1">STAR Structural Framework Links</h2>
+                    <p class="text-sm text-gray-600 mb-4">Assemble coherent narratives smoothly using intermediate-to-upper transition markers.</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-2">Situation / Task</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('In my previous capacity as an HR professional, I assumed accountability for...')" class="btn-secondary text-xs px-3 py-1.5">I assumed accountability for...</button>
+                                <button onclick="injectPhrase('We discovered a significant vulnerability regarding our regulatory standards, specifically...')" class="btn-secondary text-xs px-3 py-1.5">We discovered a significant vulnerability...</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-pink-700 block mb-2">Action Taken</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('To remediate this deficiency, I systematically introduced a brand new model for...')" class="btn-secondary text-xs px-3 py-1.5">I systematically introduced a brand new model...</button>
+                                <button onclick="injectPhrase('I proactively initiated a comprehensive internal audit across our active directories to address...')" class="btn-secondary text-xs px-3 py-1.5">I initiated a comprehensive internal audit...</button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 block mb-2">Result Derived</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="injectPhrase('As a direct result of this tactical workflow optimization, we managed to balance...')" class="btn-secondary text-xs px-3 py-1.5">As a direct result of this optimization...</button>
+                                <button onclick="injectPhrase('Consequently, our overhauled matrix structure successfully passed our validation checkpoint with zero exceptions.')" class="btn-secondary text-xs px-3 py-1.5">Passed with zero exceptions.</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dynamic Workspace Canvas Panel -->
+            <div class="lg:col-span-1">
+                <div class="custom-card p-5 bg-amber-50/40 border-amber-200 sticky top-6">
+                    <h2 class="text-base font-bold text-amber-950 mb-1">Speech Composer Canvas</h2>
+                    <p class="text-xs text-gray-500 mb-3">Build and preview oral structures using mixed modular pieces before your speaking evaluations.</p>
+                    <textarea id="composer-area" class="w-full h-80 p-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none" placeholder="Click elements on the left or type your own transitional scaffolding script lines here..."></textarea>
+                    <div class="mt-3 flex gap-2">
+                        <button onclick="clearComposer()" class="text-xs font-semibold px-3 py-2 text-gray-500 hover:text-gray-900 transition">Reset</button>
+                        <button onclick="copyComposerText()" class="btn-primary text-xs px-4 py-2 flex-grow">Copy Compiled Script</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 2: INTERACTIVE VOCABULARY FLASHCARDS ================= -->
+        <section id="content-flashcards" class="hidden max-w-2xl mx-auto text-center space-y-6">
+            <p class="text-sm text-gray-600">Review 30 key B1/B2 operational concepts curated directly from your active corporate milestones.</p>
+            
+            <div class="w-full h-64 flashcard-perspective cursor-pointer no-copy" onclick="toggleCardFlip()">
+                <div id="flashcard-inner-box" class="flashcard-inner w-full h-full relative rounded-2xl shadow-md border border-gray-200 bg-white">
+                    
+                    <!-- Front Container -->
+                    <div class="flashcard-front flex flex-col items-center justify-center p-6 bg-white rounded-2xl">
+                        <span class="text-xs font-bold text-amber-600 tracking-wider uppercase mb-2">Hungarian Concept Term</span>
+                        <h3 id="card-hu-text" class="text-lg md:text-xl font-bold text-gray-800"></h3>
+                        <p class="text-xs text-gray-400 mt-8">Click or Tap Anywhere to Reveal English Counterpart</p>
+                    </div>
+
+                    <!-- Back Container -->
+                    <div class="flashcard-back flex flex-col items-center justify-center p-6 bg-teal-50/60 rounded-2xl border-2 border-teal-500">
+                        <span class="text-xs font-bold text-teal-800 tracking-wider uppercase mb-2">B1/B2 Executive English Term</span>
+                        <h3 id="card-en-text" class="text-lg md:text-xl font-bold text-teal-950"></h3>
+                        <p id="card-hint-text" class="text-xs text-teal-700 mt-4 italic max-w-sm text-center"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Flashcard Operational Navigation Controls -->
+            <div class="flex justify-between items-center px-2">
+                <button onclick="shiftCard(-1)" class="btn-secondary text-xs md:text-sm px-4 py-2">Previous</button>
+                <span id="card-index-counter" class="text-sm font-bold text-gray-500"></span>
+                <button onclick="shiftCard(1)" class="btn-primary text-xs md:text-sm px-4 py-2">Next Phrase</button>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 3: CONTEXT VERIFICATION TASKS ================= -->
+        <section id="content-context" class="hidden max-w-4xl mx-auto space-y-4">
+            <div class="custom-card p-6 bg-white">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">In-Context Lexical Assessments (30 Matrix Items)</h2>
+                <p class="text-sm text-gray-600 mb-6">Select the appropriate corporate term to complete each tactical scenario statement.</p>
+
+                <div id="context-suite-placeholder" class="space-y-4 max-h-[500px] overflow-y-auto pr-3">
+                    <!-- 30 Interactive validation entries will be dynamically injected here -->
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <button onclick="evaluateContextSuite()" class="btn-primary px-6 py-2.5 text-sm w-full sm:w-auto">Evaluate Target Phrasing</button>
+                    <div id="suite-feedback-score" class="text-sm font-bold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTENT TAB 4: INTERVIEW BEHAVIOR SIMULATOR ================= -->
+        <section id="content-simulator" class="hidden max-w-4xl mx-auto space-y-4">
+            <div class="p-2">
+                <h2 class="text-xl font-bold text-gray-900">STAR Behavior Interview Simulator</h2>
+                <p class="text-sm text-gray-600">20 Strategic behavioral questions custom-tailored to test your high-compliance human resource capabilities.</p>
+            </div>
+            <div id="simulator-questions-placeholder" class="space-y-4">
+                <!-- 20 Core Simulator cards will be dynamically built here -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- System Global Toast Alert Container -->
+    <div id="global-toast" class="fixed top-6 right-6 p-4 rounded-xl shadow-lg text-white font-semibold transform translate-x-96 transition-transform duration-300 z-50"></div>
+
+    <!-- ================= MASTER APP APPLICATION LOGIC ENGINE ================= -->
+    <script>
+        // Full Complete 30-Word Master Data Track (Strictly matching user specifications)
+        const HR_MASTER_REGISTRY = [
+            { id: 1, hu: "belső szabályzatok megírása", en: "drafting internal policies", hint: "Establishes compliance and baseline organizational standards." },
+            { id: 2, hu: "szabályzatok frissítése", en: "updating operational guidelines", hint: "Keeps operational standards in line with dynamic labor code changes." },
+            { id: 3, hu: "munkaszerződések kezelése", en: "managing employment contracts", hint: "Handles baseline hiring documentation tracking with legal teams." },
+            { id: 4, hu: "munkaköri leírások finomítása", en: "refining job descriptions", hint: "Ensures clarity of operational boundaries during performance evaluations." },
+            { id: 5, hu: "beléptetési protokollok standardizálása", en: "standardizing onboarding protocols", hint: "Accelerates early integration and employee retention parameters." },
+            { id: 6, hu: "kiléptetési folyamatok végrehajtása", en: "executing offboarding frameworks", hint: "Secures exit tracking while minimizing organizational information leakage." },
+            { id: 7, hu: "jogosultságok kezelésének ellenőrzése", en: "access management control", hint: "Prevents internal security vulnerabilities regarding user profile directories." },
+            { id: 8, hu: "egészségügyi alkalmassági vizsgálatok koordinálása", en: "coordinating occupational health checks", hint: "Ensures statutory compliance with local workplace health legislation." },
+            { id: 9, hu: "munkaügyi megfelelőségi sztenderdek érvényesítése", en: "enforcing labor compliance standards", hint: "Protects the company from audits and penalty risks." },
+            { id: 10, hu: "tűzvédelmi előírások összehangolása", en: "fire safety regulation alignment", hint: "Ensures site compliance with physical facilities security codes." },
+            { id: 11, hu: "önéletrajzok nagy volumenű előszűrése", en: "high-volume CV screening", hint: "Filters bulk applications efficiently during expansion cycles." },
+            { id: 12, hu: "többszintű interjúk szervezése", en: "multi-stage interview coordination", hint: "Schedules calendar alignments between cross-functional hiring managers." },
+            { id: 13, hu: "jelöltekkel való elköteleződési stratégiák", en: "candidate engagement strategies", hint: "Maintains active connection and reduces offer rejection rates." },
+            { id: 14, hu: "munkafolyamat-optimalizálási mátrixok", en: "workflow optimization matrices", hint: "Eliminates systemic delay gaps within structural pipelines." },
+            { id: 15, hu: "átszervezési támogatás megkönnyítése", en: "facilitating restructuring support", hint: "Assists teams during corporate layout and line reassignments." },
+            { id: 16, hu: "bérszámfejtés-előkészítési csatornák", en: "payroll preparation pipelines", hint: "Feeds accounting networks cleanly each month without variance parameters." },
+            { id: 17, hu: "cafeteria-rendszer felülvizsgálata", en: "fringe benefits auditing", hint: "Evaluates standard benefits tracks to optimize total operational spend." },
+            { id: 18, hu: "bónuszrendszerek tervezése", en: "designing bonus schemes", hint: "Aligns commercial motivation with target metric realizations." },
+            { id: 19, hu: "teljesítményértékelések kalibrálása", en: "calibrating performance evaluations", hint: "Ensures balanced scoring across different department line leads." },
+            { id: 20, hu: "vezetői felkészítés/coaching nyújtása", en: "delivering managerial coaching", hint: "Prepares division heads to deliver constructive criticism loops." },
+            { id: 21, hu: "előléptetési javaslatok megfogalmazása", en: "formulating promotion recommendations", hint: "Presents clear data metrics to justify candidate career moves." },
+            { id: 22, hu: "vállalati oktatásszervezés", en: "corporate training coordination", hint: "Launches skill enhancement courses across specific cohorts." },
+            { id: 23, hu: "átfogó igényfelmérések levezetése", en: "conducting comprehensive needs assessments", hint: "Identifies skill deficiencies before deploying annual budgets." },
+            { id: 24, hu: "biztonságos szerződésarchiválás", en: "secure contract archiving", hint: "Maintains records privacy loops according to data regulations." },
+            { id: 25, hu: "könyvtár-restrukturálási paradigmák", en: "directory restructuring paradigms", hint: "Cleans legacy document file names to ensure instant search access." },
+            { id: 26, hu: "részlegeken átívelő rendezvényszervezés", en: "cross-functional event coordination", hint: "Builds team cohesion through highly organized internal initiatives." },
+            { id: 27, hu: "kétnyelvű utazásszervezés", en: "bilingual travel management", hint: "Schedules international itineraries for cross-border global leaders." },
+            { id: 28, hu: "recepció működtetésének felügyelete", en: "front desk operations oversight", hint: "Guarantees that face-to-face first impressions comply with corporate protocol." },
+            { id: 29, hu: "céges márka/megjelenés emelése", en: "elevating corporate branding", hint: "Polishes localized multi-language external presentation assets." },
+            { id: 30, hu: "részvétel ISO-minősítési auditokon", en: "participating in ISO certification audits", hint: "Provides documentation proof to foreign verification committees." }
+        ];
+
+        // Context Assessment Task Generator Array Framework
+        const SKELETON_CONTEXT_PHRASES = [
+            "Our urgent priority this quarter focuses strictly on ________ to maintain alignment with upcoming statutory changes.",
+            "The division lead acknowledged my execution efficiency regarding ________ during our recent human capital mapping meeting.",
+            "We managed to neutralize our auditing exposure simply by refining our protocols for ________."
+        ];
+
+        // 20 Complete Behavior Simulator Items based on candidate data and vocabulary targets
+        const BEHAVIOR_SIMULATOR_REGISTRY = [
+            { q: "How do you ensure company policies remain current with shifting national labor regulations?", a: "SITUATION: Our internal handbooks fell out of step with recent labor updates, creating legal risks.\nTASK: I had to update our compliance guidelines to protect the company.\nACTION: I took the lead on updating operational guidelines and drafting internal policies after discussing the changes with our legal advisors.\nRESULT: We implemented the updated terms across all entities, achieving full compliance before our annual audit check." },
+            { q: "Can you describe a scenario where you minimized document tracking vulnerabilities within employee files?", a: "SITUATION: Our digital folders lacked proper security, creating data tracking risks during department moves.\nTASK: I had to protect sensitive data across files.\nACTION: I introduced modern directory restructuring paradigms and pushed forward with secure contract archiving for all active staff files.\nRESULT: This optimization reduced directory searching delays by 40% and locked down visibility protections." },
+            { q: "Tell me about your experience defending internal protocols during an external regulatory evaluation.", a: "SITUATION: Our facility faced an unexpected assessment from an international certification board.\nTASK: I had to prove that our day-to-day operations met their strict compliance criteria.\nACTION: I was highly active in participating in ISO certification audits, clearly presenting our internal tracking matrices to the evaluation committee.\nRESULT: We passed the evaluation with zero non-compliance marks, preserving our certified status." },
+            { q: "How do you manage onboarding challenges during high-volume recruitment cycles?", a: "SITUATION: Rapid company growth caused bottlenecks in our new hire orientation process, delaying their start dates.\nTASK: I had to streamline the system to handle 50 new hires monthly.\nACTION: I focused on standardizing onboarding protocols and coordinated with health partners for coordinating occupational health checks smoothly.\nRESULT: Time-to-productivity for new hires dropped from 7 days to 3 days, improving early retention metrics." },
+            { q: "Describe how you supported a department through a complex organizational transition.", a: "SITUATION: A merger required merging two distinct operational groups, causing confusion over roles.\nTASK: I had to reduce team conflict and clarify work boundaries.\nACTION: I spent time facilitating restructuring support and focused on refining job descriptions to establish clear areas of accountability.\nRESULT: We successfully moved 100% of staff into the new structure without key talent leaving the company." },
+            { q: "How do you maintain absolute accuracy when processing salary data under tight deadlines?", a: "SITUATION: A system change caused data mismatches between our internal tracking logs and accounting records.\nTASK: I had to resolve the errors before the monthly payroll run.\nACTION: I audited our backend payroll preparation pipelines and completed an intensive fringe benefits auditing cycle to find the errors.\nRESULT: We corrected all files within 48 hours, ensuring everyone was paid accurately and on time." },
+            { q: "What is your approach to structuring employee incentives to maximize performance?", a: "SITUATION: Our sales group saw lower performance because their targets felt disconnected from rewards.\nTASK: I had to update our incentive rewards to better motivate the team.\nACTION: I took charge of designing bonus schemes and worked on updating our fringe benefits auditing models.\nRESULT: Sales productivity went up by 15% in the next quarter due to the clearer connection between goals and rewards." },
+            { q: "How do you prepare line managers to run objective performance appraisal loops?", a: "SITUATION: Managers were giving inconsistent ratings, which led to complaints about unfair reviews.\nTASK: I had to create a fair and standardized evaluation process.\nACTION: I focused on calibrating performance evaluations and spent weeks delivering managerial coaching to our department heads.\nRESULT: Appraisal consistency improved across all teams, leading to a 45% drop in internal review complaints." },
+            { q: "Detail your direct experience regarding sourcing strategy and high-volume candidate selection.", a: "SITUATION: We faced a talent shortage when expanding our technical services group.\nTASK: I was responsible for rebuilding our active talent pipeline.\nACTION: I introduced a high-volume CV screening tool and managed our multi-stage interview coordination loops.\nRESULT: This cut our time-to-hire by 12 days while maintaining an exceptional candidate care experience." },
+            { q: "How do you approach professional development when training requirements are ambiguous?", a: "SITUATION: Leadership allocated funds for professional development, but lacked clear objectives.\nTASK: I had to target the investment areas to maximize ROI.\nACTION: I began conducting comprehensive needs assessments before launching our corporate training coordination workflows.\nRESULT: This ensured that 100% of our educational budget targeted documented skills gaps." },
+            { q: "Describe your approach to managing front desk operations and customer-facing compliance protocols.", a: "SITUATION: Our visitor management protocols were slow and created bottlenecks at the main entrance.\nTASK: I was responsible for upgrading our front desk compliance workflows.\nACTION: I assumed direct front desk operations oversight and updated the reception safety rules.\nRESULT: This resolved the bottleneck, improving visitor check-in speeds by 35%." },
+            { q: "How do you manage complex international logistics for visiting executives or corporate partners?", a: "SITUATION: A group of foreign partners was arriving for a high-stakes meeting with very short notice.\nTASK: I had to plan their travel arrangements and schedule meetings perfectly.\nACTION: I managed our bilingual travel management system and personally handled the cross-functional event coordination.\nRESULT: The entire visit ran smoothly with no scheduling issues or disruptions." },
+            { q: "How do you build a strong case when recommending an internal candidate for a promotion?", a: "SITUATION: A top employee was considering leaving because they felt their career growth had stalled.\nTASK: I had to create a clear path to retain this high-performer.\nACTION: I drafted clear documentation, formulating promotion recommendations built on clear performance data metrics.\nRESULT: The board approved the path, retaining the employee and strengthening our talent pipeline." },
+            { q: "Describe a time when you had to resolve a compliance gap in workplace safety procedures.", a: "SITUATION: An internal safety inspection revealed gaps in our facility emergency frameworks.\nTASK: I was responsible for bringing the building up to current regulatory codes.\nACTION: I drove our fire safety regulation alignment and coordinated a surprise drill for the staff.\nRESULT: Our updated response matrix passed the official municipal inspection check smoothly." },
+            { q: "How do you manage company branding and public assets when recruiting globally?", a: "SITUATION: Our digital assets were outdated, which hurt our visibility during international hiring events.\nTASK: I had to update our multi-language career portal.\nACTION: I focused on elevating corporate branding by refreshing our two-language recruitment content.\nRESULT: This drove a 40% increase in qualified international applications through our updated site." },
+            { q: "How do you handle offboarding logistics when an employee leaves the company unexpectedly?", a: "SITUATION: A critical team member resigned suddenly, risking potential security and data access gaps.\nTASK: I had to ensure a secure transition.\nACTION: I managed the process by executing offboarding frameworks and immediately updating our access management control.\nRESULT: We secured all corporate hardware and data assets within two hours of their departure." },
+            { q: "Describe how you prioritize resource allocation during high-volume recruitment cycles.", a: "SITUATION: We had to hire 50 new customer service reps within a single month.\nTASK: I had to keep our screening process accurate under heavy time pressure.\nACTION: I set up high-volume CV screening matrices to filter the applications quickly.\nRESULT: We hit our hiring target on time without lowering our candidate experience standards." },
+            { q: "How do you evaluate if a benefits program delivers good value for the company's investment?", a: "SITUATION: Our insurance costs jumped 20%, but employee satisfaction with the plan remained low.\nTASK: I was tasked with optimizing our benefits spend.\nACTION: I performed strict fringe benefits auditing and compared our plans against current industry benchmarks.\nRESULT: We redesigned the plan, saving $40,000 annually while improving our internal satisfaction metrics." },
+            { q: "Describe your approach to updating employment contract templates after major labor law changes.", a: "SITUATION: The government introduced new regulations on remote work arrangements.\nTASK: I had to bring all our active contract templates into compliance.\nACTION: I updated our labor compliance standards and revised our employment contracts to include the new guidelines.\nRESULT: We brought all employee documentation up to code before the law went into effect." },
+            { q: "How do you manage petty cash systems and track overhead expenses accurately?", a: "SITUATION: An internal check revealed small tracking errors in our office expense accounts.\nTASK: I had to improve our cash tracking procedures.\nACTION: I updated our access management control for cash handoffs and set up a double-check ledger system.\nRESULT: This cleared up the tracking errors and kept all expense accounts balanced." }
+        ];
+
+        // Global Execution Pointers
+        let activeCardIndex = 0;
+        let isCardFlipped = false;
+        let generatedContextTasks = [];
+
+        // Application Lifecyle Bootstrapping
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeContextTasks();
+            renderActiveFlashcard();
+            buildContextPracticeView();
+            buildSimulatorInterface();
+        });
+
+        // Tab Navigation Router System
+        function switchTab(targetId) {
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${targetId}`).classList.add('active');
+            
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`content-${targetId}`).classList.remove('hidden');
+        }
+
+        // Composer Canvas Input Tools
+        function injectPhrase(phrase) {
+            const area = document.getElementById("composer-area");
+            area.value += (area.value ? " " : "") + phrase;
+            showGlobalToast("Phrase injected into your workspace draft.", "success");
+        }
+        function clearComposer() {
+            document.getElementById("composer-area").value = "";
+        }
+        function copyComposerText() {
+            const val = document.getElementById("composer-area").value;
+            if (!val) {
+                showGlobalToast("Composer canvas is currently empty.", "error");
+                return;
+            }
+            navigator.clipboard.writeText(val);
+            showGlobalToast("Draft text successfully copied to clipboard.", "success");
+        }
+
+        // Flashcard Interface Rendering Logic
+        function renderActiveFlashcard() {
+            const item = HR_MASTER_REGISTRY[activeCardIndex];
+            document.getElementById("card-hu-text").textContent = item.hu;
+            document.getElementById("card-en-text").textContent = item.en;
+            document.getElementById("card-hint-text").textContent = `Usage context: ${item.hint}`;
+            document.getElementById("card-index-counter").textContent = `${activeCardIndex + 1} / ${HR_MASTER_REGISTRY.length}`;
+            
+            isCardFlipped = false;
+            document.getElementById("flashcard-inner-box").classList.remove('flipped');
+        }
+        function toggleCardFlip() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById("flashcard-inner-box").classList.toggle('flipped', isCardFlipped);
+        }
+        function shiftCard(direction) {
+            activeCardIndex += direction;
+            if (activeCardIndex < 0) activeCardIndex = HR_MASTER_REGISTRY.length - 1;
+            if (activeCardIndex >= HR_MASTER_REGISTRY.length) activeCardIndex = 0;
+            renderActiveFlashcard();
+        }
+
+        // Context Practice Data Generation Engine
+        function initializeContextTasks() {
+            generatedContextTasks = HR_MASTER_REGISTRY.map((item, index) => {
+                const skeleton = SKELETON_CONTEXT_PHRASES[index % SKELETON_CONTEXT_PHRASES.length];
+                const preparedSentence = skeleton.replace("________", "______");
+                
+                // Deterministic Distractor Selection
+                let f1 = HR_MASTER_REGISTRY[(index + 7) % HR_MASTER_REGISTRY.length].en;
+                let f2 = HR_MASTER_REGISTRY[(index + 17) % HR_MASTER_REGISTRY.length].en;
+                let variations = [item.en, f1, f2].sort(() => Math.random() - 0.5);
+
+                return { sentence: preparedSentence, answer: item.en, options: variations };
+            });
+        }
+
+        function buildContextPracticeView() {
+            const container = document.getElementById("context-suite-placeholder");
+            container.innerHTML = "";
+            
+            generatedContextTasks.forEach((task, idx) => {
+                const card = document.createElement("div");
+                card.className = "p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-2";
+                
+                let selectOptions = task.options.map(opt => `<option value="${opt}">${opt}</option>`).join("");
+                
+                card.innerHTML = `
+                    <p class="text-sm font-medium text-gray-800">${idx + 1}. ${task.sentence}</p>
+                    <select id="context-val-${idx}" class="w-full p-2 rounded-lg border border-gray-300 text-sm bg-white">
+                        <option value="">-- Choose matching strategic professional phrasing --</option>
+                        ${selectOptions}
+                    </select>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function evaluateContextSuite() {
+            let correctTallies = 0;
+            generatedContextTasks.forEach((task, idx) => {
+                const selectEl = document.getElementById(`context-val-${idx}`);
+                if (selectEl.value === task.answer) {
+                    correctTallies++;
+                    selectEl.className = "w-full p-2 rounded-lg border border-green-500 text-sm bg-green-50 text-green-900";
+                } else {
+                    selectEl.className = "w-full p-2 rounded-lg border border-red-500 text-sm bg-red-50 text-red-900";
+                }
+            });
+
+            const scoreDisplay = document.getElementById("suite-feedback-score");
+            scoreDisplay.textContent = `Score Tally: ${correctTallies} / ${generatedContextTasks.length} verified correctly`;
+            scoreDisplay.className = correctTallies === generatedContextTasks.length ? "text-sm font-bold text-green-600" : "text-sm font-bold text-red-600";
+            
+            if (correctTallies === generatedContextTasks.length) {
+                showGlobalToast("Perfect score! All contextual metrics aligned.", "success");
+            } else {
+                showGlobalToast("Some alignment errors found. Review highlighted selections.", "error");
+            }
+        }
+
+        // STAR Interview Simulator Construction
+        function buildSimulatorInterface() {
+            const container = document.getElementById("simulator-questions-placeholder");
+            container.innerHTML = "";
+
+            BEHAVIOR_SIMULATOR_REGISTRY.forEach((item, index) => {
+                const element = document.createElement("div");
+                element.className = "custom-card p-5 space-y-3 bg-white";
+                element.innerHTML = `
+                    <div class="flex justify-between items-start gap-4">
+                        <h3 class="font-bold text-gray-900 text-sm md:text-base">Q${index + 1}: ${item.q}</h3>
+                        <button onclick="toggleSimulatorAnswer(${index})" id="sim-btn-${index}" class="btn-secondary text-xs px-3 py-1 flex-shrink-0">Reveal STAR Matrix</button>
+                    </div>
+                    <div id="sim-ans-${index}" class="hidden p-4 rounded-xl bg-gray-50 border border-gray-100 text-xs md:text-sm text-gray-700 whitespace-pre-line font-mono leading-relaxed">
+                        ${item.a}
+                    </div>
+                `;
+                container.appendChild(element);
+            });
+        }
+
+        function toggleSimulatorAnswer(idx) {
+            const target = document.getElementById(`sim-ans-${idx}`);
+            const btn = document.getElementById(`sim-btn-${idx}`);
+            const isHidden = target.classList.contains("hidden");
+            
+            target.classList.toggle("hidden", !isHidden);
+            btn.textContent = isHidden ? "Hide Model Response" : "Reveal STAR Matrix";
+        }
+
+        // Global Dynamic UI Alerts
+        function showGlobalToast(message, variant) {
+            const toast = document.getElementById("global-toast");
+            toast.textContent = message;
+            toast.className = `fixed top-6 right-6 p-4 rounded-xl shadow-lg text-white font-semibold transform transition-transform duration-300 z-50 ${variant === 'success' ? 'bg-emerald-600' : 'bg-rose-600'}`;
+            
+            toast.classList.remove('translate-x-96');
+            setTimeout(() => {
+                toast.classList.add('translate-x-96');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
